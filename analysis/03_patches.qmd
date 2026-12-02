@@ -1,0 +1,24 @@
+---
+title: "Step 3 · 2.24 × 2.24 km landscape windows"
+---
+
+Each window is a 224 × 224 pixel chip (10 m) on the UTM 18N grid, with bands B2, B3, B4, B8, B11 and B12 (int16). Of 3,797 windows, 3,784 were complete. All chips are distributed in `data/chips/` (see the Data page).
+
+::: {.panel-tabset}
+
+## Patch extraction (R)
+
+```{r}
+#| eval: false
+#| filename: "R/03_extract_patches.R"
+#| label: patch
+#| file: ../R/03_extract_patches.R
+```
+
+:::
+
+::: {#fig-3 .column-page}
+![](../figures/Figure_3.png){.lightbox group="figs"}
+
+**Figure 3.** Zooming into the mosaic: representative landscapes sampled across the national foci. The base map (A) locates six occurrence windows over the Solanaceae host-density backdrop; leader lines connect each to its 2.24-km Sentinel-2 true-colour patch (B–G), on which the mean Prithvi attention received by every token is overlaid and the vegetated k-means segments are outlined.
+:::

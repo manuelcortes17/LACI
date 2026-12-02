@@ -1,0 +1,30 @@
+---
+title: "Step 8 · From index to surveillance maps"
+---
+
+Departmental host-connectivity surfaces, host-resolved configuration and attention corridors translate LACI into operational priorities for the national plant protection organization.
+
+::: {.panel-tabset}
+
+## National surface (R)
+
+```{r}
+#| eval: false
+#| filename: "R/08_national_host_surface.R"
+#| label: r08
+#| file: ../R/08_national_host_surface.R
+```
+
+:::
+
+::: {#fig-7 .column-page}
+![](../figures/Figure_7.png){.lightbox group="figs"}
+
+**Figure 7.** From index to operational risk map for the DTEVF. (A) Host fragmentation by department (host patches per 100 cells). (B) Departmental host-connectivity score on the LACI scale (Section 2.9). (C) The potential movement-corridor network linking neighboring high-connectivity departments (node size and color scaled by LACI; occurrences in red). (D) The integrated national connectivity surface fusing the departmental LACI choropleth, the corridor network, the Solanaceae host layer and the occurrence points; the corridor-linked Andean potato belt coincides with the three ICA-confirmed departments, delineating the priority surveillance landscape.
+:::
+
+::: {#fig-8 .column-page}
+![](../figures/Figure_8.png){.lightbox group="figs"}
+
+**Figure 8.** Landscape epidemiology disaggregated by host: (A) National landscape configuration expressed as a fragmentation surface by department, with the dominant Solanaceae host marked at each centroid. (B) Prithvi attention over Sentinel-2 true-colour windows dominated by each of the six Solanaceae hosts, framed in the host color, with vegetated k-means segments outlined. (C) Host-cell corridors (nearest-neighbour links among CROPGRIDS cells) for the three principal hosts (potato, tomato, chili). (D) Distribution of LACI at windows occupied by each host.
+:::

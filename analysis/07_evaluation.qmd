@@ -1,0 +1,63 @@
+---
+title: "Step 7 · Discrimination, incremental value and spatial robustness"
+---
+
+ROC with DeLong confidence intervals, precision–recall, random forest, random versus 1° spatial-block cross-validation (5 folds × 20 repetitions), Moran's I and Ward landscape modes; host-matched pseudo-absences and likelihood-ratio tests quantify what the attention structure adds beyond host density.
+
+::: {.panel-tabset}
+
+## Evaluation (R)
+
+```{r}
+#| eval: false
+#| filename: "R/07_evaluation.R"
+#| label: r07
+#| file: ../R/07_evaluation.R
+```
+
+## Evaluation (Python, reported run)
+
+```{python}
+#| eval: false
+#| filename: "python/analysis_run/step_b_eval.py"
+#| label: stepb
+#| file: ../python/analysis_run/step_b_eval.py
+```
+
+## Incremental value
+
+```{python}
+#| eval: false
+#| filename: "python/analysis_run/step_c_incremental.py"
+#| label: stepc
+#| file: ../python/analysis_run/step_c_incremental.py
+```
+
+:::
+
+### Headline numbers
+
+```{r}
+#| label: inc
+#| echo: true
+inc <- jsonlite::fromJSON("../results/incremental.json")
+str(inc, max.level = 2)
+```
+
+::: {#fig-9 .column-page}
+![](../figures/Figure_9.png){.lightbox group="figs"}
+
+**Figure 9.** Discrimination of occurrence windows by LACI and classical metrics. (A) Receiver-operating curves for LACI (red), Shannon diversity and contagion against 1,605 random pseudo-absences: LACI reaches an area under the curve of 0.98 versus 0.63 and 0.75. (B) Precision–recall curves for LACI and Shannon diversity. (C) Random-forest permutation importance for the nine highest-ranked of the fifteen predictors. (D) Proportion of occurrence windows by LACI quintile, rising from 1 % in the lowest to 99 % in the highest quintile. (E) Spatial-block cross-validation: area under the ROC curve for LACI and the classical metrics under random five-fold versus spatial-block cross-validation, in which whole 1° geographic blocks are assigned to folds; bars show the mean and error bars the standard deviation across folds. LACI includes the host-density term, which alone reaches an AUC of 0.99; host-matched results are given in the text.
+:::
+
+::: {#fig-s5 .column-page}
+![](../figures/Figure_S5.png){.lightbox group="figs"}
+
+**Figure S5.** Spatial-block cross-validation of LACI and the classical landscape metrics. (A) The 1° block grid over the evaluation windows; red points are the 1,612 confirmed occurrences and dark points the random pseudo-absences. (B) Area under the ROC curve for each metric under random five-fold cross-validation (grey line) and spatial-block cross-validation (red squares, with the 95% range across folds). LACI declines only from 0.98 to 0.95, but host density alone reaches 0.99 (Section S3c).
+:::
+
+::: {#fig-s4 .column-page}
+![](../figures/Figure_S4.png){.lightbox group="figs"}
+
+**Figure S4.** Bootstrap distribution of per-occurrence LACI. Solid line is the bootstrap mean and the shaded envelope is ± 1 standard deviation.
+:::

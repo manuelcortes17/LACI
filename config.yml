@@ -1,0 +1,57 @@
+# LACI — single source of truth for all analysis parameters.
+# Every value reported in the Methods must match this file.
+
+seed: 2024
+crs_metric: 3116            # MAGNA-SIRGAS / Colombia Bogota (distances, areas)
+
+occurrences:
+  dedup_decimals: 6
+  window_m: 2240            # 224 px x 10 m
+  window_px: 224
+
+pseudoabsences:
+  n: 1612                   # 1:1 with presences (Barbet-Massin et al., 2012, for classification trees)
+  min_dist_km: 5            # = density radius -> pseudo-absence density is 0 by construction
+  host_min_ha: 0            # host cell must have host area > this value
+
+gee:
+  buffer_m: 1700            # > 1,584 m half-diagonal of a 2.24-km window
+  start: "2021-01-01"
+  end: "2026-08-01"
+
+prithvi:
+  checkpoint: "data/prithvi/Prithvi_EO_V2_tiny_TL.pt"
+  config_json: "data/prithvi/config.json"   # band means / stds of the checkpoint
+  hf_repo: "ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL"
+  python: "python"          # interpreter with requirements in python/requirements.txt
+
+graph:
+  k_nn: 8                   # strongest edges kept per row
+  attention: "mean"         # "mean" (all blocks & heads) or "last" (last block)
+
+laci:
+  w_spectral: 0.4
+  w_modularity: -0.3
+  w_betweenness: 0.3
+  host_weight: "log1p"      # ln(1 + h)
+
+landscapemetrics:
+  k_classes: 6
+  kmeans_seed: 42            # as in the original phase3_landscape_metrics.R
+  kmeans_nstart: 3
+
+evaluation:
+  density_radius_km: 5
+  target_threshold: "zero"     # ROC/PR: density > 0 (occurrence vs pseudo-absence windows); no arbitrary cut
+  cv_folds: 5
+  cv_repeats: 20
+  block_deg: 1.0
+  moran_dist_km: 20
+  ward_k: 5
+  rf_trees: 1000
+
+national_surface:
+  w_area: 0.55
+  w_frag: 0.45
+  corridor_area_pct: 40
+  corridor_min_score: 0.25

@@ -1,0 +1,15 @@
+---
+title: "Data"
+---
+
+{{< include ../data/README.md >}}
+
+## Master table preview
+
+```{r}
+#| label: master
+#| echo: true
+W <- read.csv("../data/derived/LACI_windows_master.csv")
+table(W$type)
+head(W[, c("window_id","longitude","latitude","type","spectral_gap","modularity","edge_betweenness","host_ha","LACI")])
+```

@@ -1,0 +1,16 @@
+# Only needed for Step 4 (Prithvi-EO-2.0 inference). Python 3.11.
+torch>=2.1
+timm>=0.9
+numpy>=1.24
+pandas>=2.0
+rasterio>=1.3
+huggingface_hub>=0.20
+# Reported analysis run and figures (python/analysis_run, python/figures)
+scipy>=1.10
+scikit-learn>=1.3
+python-igraph>=0.10
+networkx>=3.0
+geopandas>=0.14
+matplotlib>=3.7
+scikit-image>=0.21
+pillow>=10.0

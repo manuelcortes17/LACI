@@ -1,0 +1,36 @@
+---
+title: "Step 9 · Figure code"
+---
+
+All manuscript figures are produced from the files in `data/` and `results/`. Panels that show Sentinel-2 chips (Figures 3, 4 and 8) also need the chip archive in `data/chips/` (see the data page).
+
+::: {.panel-tabset}
+
+## Figures (Python, matplotlib)
+
+```{python}
+#| eval: false
+#| filename: "python/figures/make_figures.py"
+#| label: mf
+#| file: ../python/figures/make_figures.py
+```
+
+## Style
+
+```{python}
+#| eval: false
+#| filename: "python/figures/fig_style.py"
+#| label: fs
+#| file: ../python/figures/fig_style.py
+```
+
+## Figures (R, ggplot2)
+
+```{r}
+#| eval: false
+#| filename: "R/09_figures.R"
+#| label: r09
+#| file: ../R/09_figures.R
+```
+
+:::

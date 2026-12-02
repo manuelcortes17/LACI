@@ -1,0 +1,70 @@
+project:
+  type: website
+  output-dir: docs            # GitHub Pages: Settings > Pages > Branch main, folder /docs
+  render:
+    - index.qmd
+    - analysis/*.qmd
+
+engine: knitr
+
+website:
+  title: "LACI"
+  description: "Landscape Attention Connectivity Index — Prithvi-EO-2.0 attention graphs for phytosanitary surveillance"
+  repo-url: https://github.com/AgroQuant-ICA/LACI
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    background: "#0E2C4A"
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: analysis/figures.qmd
+        text: Figures
+      - href: analysis/data.qmd
+        text: Data
+    right:
+      - icon: github
+        href: https://github.com/AgroQuant-ICA/LACI
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - index.qmd
+      - section: "Pipeline"
+        contents:
+          - analysis/01_occurrences.qmd
+          - analysis/02_earth_engine.qmd
+          - analysis/03_patches.qmd
+          - analysis/04_prithvi.qmd
+          - analysis/05_graphs_laci.qmd
+          - analysis/06_landscape_metrics.qmd
+          - analysis/07_evaluation.qmd
+          - analysis/08_national_surface.qmd
+          - analysis/09_figures.qmd
+      - analysis/figures.qmd
+      - analysis/data.qmd
+  page-footer:
+    center: "LACI · code MIT · data as described in data/README.md"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    code-copy: true
+    code-overflow: scroll
+    code-line-numbers: true
+    code-block-bg: true
+    highlight-style: github
+    lightbox: true
+    fig-align: center
+    df-print: paged
+
+execute:
+  freeze: auto
+  warning: false
+  message: false

@@ -1,0 +1,33 @@
+---
+title: "Step 2 · Pseudo-absences and the Sentinel-2 composite"
+---
+
+Pseudo-absences are drawn from CROPGRIDS host cells at least 5 km from any record: 1,612 at random (1:1) and 573 matched to the host density of the occurrences by deciles. The Sentinel-2 L2A median composite (2021-01-01 to 2026-08-01; scene cloud < 60 %; s2cloudless probability > 40 % and SCL classes 3, 8, 9, 10, 11 masked) is built in Google Earth Engine.
+
+::: {.panel-tabset}
+
+## Pseudo-absences (R)
+
+```{r}
+#| eval: false
+#| filename: "R/02_pseudoabsences.R"
+#| label: pa
+#| file: ../R/02_pseudoabsences.R
+```
+
+## Composite (Earth Engine, JavaScript)
+
+```{js}
+#| eval: false
+#| filename: "gee/01_s2_terrain_composite.js"
+#| label: gee
+#| file: ../gee/01_s2_terrain_composite.js
+```
+
+:::
+
+::: {#fig-s3 .column-page}
+![](../figures/Figure_S3.png){.lightbox group="figs"}
+
+**Figure S3.** Sentinel-2 quality diagnostics. (A) Distribution of cloudy pixel percentages across candidate scenes. (B) Distribution of cloud-free observations per pixel after masking.
+:::

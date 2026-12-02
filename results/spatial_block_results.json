@@ -1,0 +1,57 @@
+{
+ "meta": {
+  "n_blocks": 140,
+  "k_folds": 5,
+  "reps": 20
+ },
+ "results": {
+  "LACI": {
+   "random_auc_mean": 0.977,
+   "random_auc_sd": 0.005,
+   "block_auc_mean": 0.955,
+   "block_auc_sd": 0.021,
+   "block_auc_lo": 0.906,
+   "block_auc_hi": 0.988
+  },
+  "SHDI": {
+   "random_auc_mean": 0.626,
+   "random_auc_sd": 0.021,
+   "block_auc_mean": 0.574,
+   "block_auc_sd": 0.089,
+   "block_auc_lo": 0.413,
+   "block_auc_hi": 0.759
+  },
+  "ED": {
+   "random_auc_mean": 0.717,
+   "random_auc_sd": 0.018,
+   "block_auc_mean": 0.676,
+   "block_auc_sd": 0.11,
+   "block_auc_lo": 0.442,
+   "block_auc_hi": 0.816
+  },
+  "CONTAG": {
+   "random_auc_mean": 0.754,
+   "random_auc_sd": 0.017,
+   "block_auc_mean": 0.699,
+   "block_auc_sd": 0.121,
+   "block_auc_lo": 0.47,
+   "block_auc_hi": 0.881
+  },
+  "MESH": {
+   "random_auc_mean": 0.823,
+   "random_auc_sd": 0.015,
+   "block_auc_mean": 0.81,
+   "block_auc_sd": 0.111,
+   "block_auc_lo": 0.596,
+   "block_auc_hi": 0.955
+  },
+  "AI": {
+   "random_auc_mean": 0.717,
+   "random_auc_sd": 0.018,
+   "block_auc_mean": 0.676,
+   "block_auc_sd": 0.11,
+   "block_auc_lo": 0.444,
+   "block_auc_hi": 0.816
+  }
+ }
+}

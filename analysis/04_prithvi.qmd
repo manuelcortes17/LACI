@@ -1,0 +1,47 @@
+---
+title: "Step 4 · Prithvi-EO-2.0 embeddings and attention"
+---
+
+Prithvi-EO-2.0-tiny-TL (12 transformer blocks, 192 dimensions, 3 heads, 16 × 16 patches) is run with its released weights. The reported run used a NumPy re-implementation of the encoder that reads the checkpoint tensors directly; its positional embedding matches the analytical sine–cosine definition to within 6 × 10⁻⁷. The PyTorch loader is provided as an alternative.
+
+::: {.callout-tip}
+## Model weights
+Prithvi-EO-2.0-tiny-TL (Apache-2.0) is available on Hugging Face: <https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL> — [download `Prithvi_EO_V2_tiny_TL.pt`](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL/resolve/main/Prithvi_EO_V2_tiny_TL.pt?download=true) into `data/prithvi/`.
+:::
+
+::: {.panel-tabset}
+
+## Encoder (NumPy, reported run)
+
+```{python}
+#| eval: false
+#| filename: "python/analysis_run/prithvi_np.py"
+#| label: pnp
+#| file: ../python/analysis_run/prithvi_np.py
+```
+
+## Batch inference
+
+```{python}
+#| eval: false
+#| filename: "python/analysis_run/step_a_bundle.py"
+#| label: stepa
+#| file: ../python/analysis_run/step_a_bundle.py
+```
+
+## PyTorch loader
+
+```{python}
+#| eval: false
+#| filename: "python/prithvi_embeddings.py"
+#| label: torch
+#| file: ../python/prithvi_embeddings.py
+```
+
+:::
+
+::: {#fig-4 .column-page}
+![](../figures/Figure_4.png){.lightbox group="figs"}
+
+**Figure 4.** What the foundation model learns, and where it looks. (A) The first two principal components of the 192-dimensional class-token embeddings of the occurrence windows, colored by department. (B) Two-dimensional density of the same latent space. (C) A national base map locating three occurrence windows, with leader lines to their Sentinel-2 true-colour patches (D–F); in each, the mean Prithvi attention received by every token is overlaid and the vegetated k-means segments are outlined.
+:::

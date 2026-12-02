@@ -1,0 +1,66 @@
+---
+title: "Step 5 · Attention graphs and LACI"
+---
+
+The mean attention matrix (12 blocks × heads) is reduced to the 196 spatial tokens, sparsified to the 8 strongest entries per row and symmetrised, $W=(A+A^\top)/2$. Three descriptors with an ecological reading are combined with weights fixed *a priori* and weighted by host density $h$:
+
+$$\mathrm{LACI}=0.4\,z(\lambda_2\ln(1+h))-0.3\,z(Q\ln(1+h))+0.3\,z(B\ln(1+h))$$
+
+where $\lambda_2$ is the spectral gap of the normalized Laplacian, $Q$ the greedy modularity and $B$ the mean edge betweenness ($d=1/w$); $z$ is min–max scaling.
+
+::: {.panel-tabset}
+
+## Graphs and LACI (R, igraph)
+
+```{r}
+#| eval: false
+#| filename: "R/05_attention_graphs_laci.R"
+#| label: r05
+#| file: ../R/05_attention_graphs_laci.R
+```
+
+## Graph core (Python, reported run)
+
+```{python}
+#| eval: false
+#| filename: "python/analysis_run/laci_core.py"
+#| label: core
+#| file: ../python/analysis_run/laci_core.py
+```
+
+## k sensitivity
+
+```{python}
+#| eval: false
+#| filename: "python/analysis_run/sens_k.py"
+#| label: sensk
+#| file: ../python/analysis_run/sens_k.py
+```
+
+:::
+
+### Connectivity versus compartmentalization
+
+```{r}
+#| label: quad
+#| echo: true
+W <- read.csv("../data/derived/LACI_windows_master.csv")
+P <- subset(W, type == "presence")
+q <- with(P, ifelse(modularity >= median(modularity),
+                    ifelse(spectral_gap < median(spectral_gap), "I", "II"),
+                    ifelse(spectral_gap < median(spectral_gap), "III", "IV")))
+aggregate(cbind(LACI, host_ha) ~ q, data = cbind(P, q), FUN = median)
+cor(P$spectral_gap, P$modularity, method = "spearman")
+```
+
+::: {#fig-5 .column-page}
+![](../figures/Figure_5.png){.lightbox group="figs"}
+
+**Figure 5.** Attention graphs made geographic: (A) attention-graph structure of the 1,612 occurrence windows (2.24 × 2.24 km each): spectral gap (λ2, global connectivity) against modularity (Q, compartmentalization into communities), coloured by LACI; dashed lines at the medians of both variables define quadrants I (compartmentalized), II (connected and modular), III (weakly structured) and IV (connected and integrated); (B) the node-degree distribution of the attention graph of a representative occurrence window (median LACI) and (C) the spectral-gap distribution across all occurrence windows. Bottom row: zooms into the southern and eastern foci, (D) Nariño and (E) Boyacá, where nodes are confirmed occurrences (red) and edges link neighbouring occurrences whose Prithvi embeddings are more similar than the median.
+:::
+
+::: {#fig-s1 .column-page}
+![](../figures/Figure_S1.png){.lightbox group="figs"}
+
+**Figure S1.** Sensitivity analyses on the LACI pipeline. (A) Effect of k-nearest-neighbour threshold on the AUC of LACI as a discriminator of local occurrence density. (B) Effect of the weight on the spectral connectivity component of LACI. (C) Distribution of the number of greedy-modularity communities per attention graph.
+:::

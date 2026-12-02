@@ -1,0 +1,89 @@
+---
+title: "Figure gallery"
+---
+
+All figures of the manuscript and its Supplementary Materials.
+
+::: {#fig-1 .column-page}
+![](../figures/Figure_1.png){.lightbox group="figs"}
+
+**Figure 1.** The LACI pipeline for smart phytosanitary surveillance of B. cockerelli in Colombia. Stage 1, consolidation of 1,612 quality-controlled ICA occurrences; stage 2, a Harmonized Sentinel-2 median composite (2021–2026, six bands at 10 m) and elevation plus six DEM-derived terrain variables; stage 3, Prithvi-EO-2.0-tiny-TL inference producing patch embeddings and multi-head attention; stage 4, attention graphs and classical landscape metrics; stage 5, the national LACI surface. The lower band summarizes integration and interpretation: host weighting, benchmarking against the classical metrics, discriminative testing and the operational surveillance output.
+:::
+
+::: {#fig-2 .column-page}
+![](../figures/Figure_2.png){.lightbox group="figs"}
+
+**Figure 2.** (A) The 1,612 confirmed B. cockerelli occurrences (red). (B) National distribution of the six Solanaceae hosts of the vector, one distinct color per crop (red reserved for occurrences). (C) Occurrences per department on a log scale, with the three ICA-confirmed departments (Nariño, Cauca and Boyacá) highlighted. (D) Record provenance: legacy ICA surveillance records without individual inspection dates, the dated 2025 and 2026 field campaigns, and regional reports.
+:::
+
+::: {#fig-3 .column-page}
+![](../figures/Figure_3.png){.lightbox group="figs"}
+
+**Figure 3.** Zooming into the mosaic: representative landscapes sampled across the national foci. The base map (A) locates six occurrence windows over the Solanaceae host-density backdrop; leader lines connect each to its 2.24-km Sentinel-2 true-colour patch (B–G), on which the mean Prithvi attention received by every token is overlaid and the vegetated k-means segments are outlined.
+:::
+
+::: {#fig-4 .column-page}
+![](../figures/Figure_4.png){.lightbox group="figs"}
+
+**Figure 4.** What the foundation model learns, and where it looks. (A) The first two principal components of the 192-dimensional class-token embeddings of the occurrence windows, colored by department. (B) Two-dimensional density of the same latent space. (C) A national base map locating three occurrence windows, with leader lines to their Sentinel-2 true-colour patches (D–F); in each, the mean Prithvi attention received by every token is overlaid and the vegetated k-means segments are outlined.
+:::
+
+::: {#fig-5 .column-page}
+![](../figures/Figure_5.png){.lightbox group="figs"}
+
+**Figure 5.** Attention graphs made geographic: (A) attention-graph structure of the 1,612 occurrence windows (2.24 × 2.24 km each): spectral gap (λ2, global connectivity) against modularity (Q, compartmentalization into communities), coloured by LACI; dashed lines at the medians of both variables define quadrants I (compartmentalized), II (connected and modular), III (weakly structured) and IV (connected and integrated); (B) the node-degree distribution of the attention graph of a representative occurrence window (median LACI) and (C) the spectral-gap distribution across all occurrence windows. Bottom row: zooms into the southern and eastern foci, (D) Nariño and (E) Boyacá, where nodes are confirmed occurrences (red) and edges link neighbouring occurrences whose Prithvi embeddings are more similar than the median.
+:::
+
+::: {#fig-6 .column-page}
+![](../figures/Figure_6.png){.lightbox group="figs"}
+
+**Figure 6.** LACI versus the classical landscape-metric toolbox. (A) Spearman correlation matrix between LACI and the fourteen classical metrics; couplings are moderate but never redundant. (B) LACI against Shannon diversity with linear fit (ρ = 0.32). (C) The three most correlated classical metrics stratified by LACI quartile, showing the monotonic gradient that underlies the complementarity. (D) Absolute Spearman correlation of LACI with each classical metric, ranked; only patch cohesion, effective mesh size and contagion exceed |ρ| = 0.4 (dashed line), confirming that LACI is not reducible to any single classical descriptor.
+:::
+
+::: {#fig-7 .column-page}
+![](../figures/Figure_7.png){.lightbox group="figs"}
+
+**Figure 7.** From index to operational risk map for the DTEVF. (A) Host fragmentation by department (host patches per 100 cells). (B) Departmental host-connectivity score on the LACI scale (Section 2.9). (C) The potential movement-corridor network linking neighboring high-connectivity departments (node size and color scaled by LACI; occurrences in red). (D) The integrated national connectivity surface fusing the departmental LACI choropleth, the corridor network, the Solanaceae host layer and the occurrence points; the corridor-linked Andean potato belt coincides with the three ICA-confirmed departments, delineating the priority surveillance landscape.
+:::
+
+::: {#fig-8 .column-page}
+![](../figures/Figure_8.png){.lightbox group="figs"}
+
+**Figure 8.** Landscape epidemiology disaggregated by host: (A) National landscape configuration expressed as a fragmentation surface by department, with the dominant Solanaceae host marked at each centroid. (B) Prithvi attention over Sentinel-2 true-colour windows dominated by each of the six Solanaceae hosts, framed in the host color, with vegetated k-means segments outlined. (C) Host-cell corridors (nearest-neighbour links among CROPGRIDS cells) for the three principal hosts (potato, tomato, chili). (D) Distribution of LACI at windows occupied by each host.
+:::
+
+::: {#fig-9 .column-page}
+![](../figures/Figure_9.png){.lightbox group="figs"}
+
+**Figure 9.** Discrimination of occurrence windows by LACI and classical metrics. (A) Receiver-operating curves for LACI (red), Shannon diversity and contagion against 1,605 random pseudo-absences: LACI reaches an area under the curve of 0.98 versus 0.63 and 0.75. (B) Precision–recall curves for LACI and Shannon diversity. (C) Random-forest permutation importance for the nine highest-ranked of the fifteen predictors. (D) Proportion of occurrence windows by LACI quintile, rising from 1 % in the lowest to 99 % in the highest quintile. (E) Spatial-block cross-validation: area under the ROC curve for LACI and the classical metrics under random five-fold versus spatial-block cross-validation, in which whole 1° geographic blocks are assigned to folds; bars show the mean and error bars the standard deviation across folds. LACI includes the host-density term, which alone reaches an AUC of 0.99; host-matched results are given in the text.
+:::
+
+::: {#fig-s1 .column-page}
+![](../figures/Figure_S1.png){.lightbox group="figs"}
+
+**Figure S1.** Sensitivity analyses on the LACI pipeline. (A) Effect of k-nearest-neighbour threshold on the AUC of LACI as a discriminator of local occurrence density. (B) Effect of the weight on the spectral connectivity component of LACI. (C) Distribution of the number of greedy-modularity communities per attention graph.
+:::
+
+::: {#fig-s2 .column-page}
+![](../figures/Figure_S2.png){.lightbox group="figs"}
+
+**Figure S2.** Full Spearman correlation matrix among LACI and fourteen classical landscape metrics computed with landscapemetrics.
+:::
+
+::: {#fig-s3 .column-page}
+![](../figures/Figure_S3.png){.lightbox group="figs"}
+
+**Figure S3.** Sentinel-2 quality diagnostics. (A) Distribution of cloudy pixel percentages across candidate scenes. (B) Distribution of cloud-free observations per pixel after masking.
+:::
+
+::: {#fig-s4 .column-page}
+![](../figures/Figure_S4.png){.lightbox group="figs"}
+
+**Figure S4.** Bootstrap distribution of per-occurrence LACI. Solid line is the bootstrap mean and the shaded envelope is ± 1 standard deviation.
+:::
+
+::: {#fig-s5 .column-page}
+![](../figures/Figure_S5.png){.lightbox group="figs"}
+
+**Figure S5.** Spatial-block cross-validation of LACI and the classical landscape metrics. (A) The 1° block grid over the evaluation windows; red points are the 1,612 confirmed occurrences and dark points the random pseudo-absences. (B) Area under the ROC curve for each metric under random five-fold cross-validation (grey line) and spatial-block cross-validation (red squares, with the 95% range across folds). LACI declines only from 0.98 to 0.95, but host density alone reaches 0.99 (Section S3c).
+:::

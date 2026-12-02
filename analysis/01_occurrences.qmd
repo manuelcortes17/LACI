@@ -1,0 +1,43 @@
+---
+title: "Step 1 · Occurrences and study area"
+---
+
+The 1,612 confirmed *B. cockerelli* records from ICA official surveillance (Nariño 1,602, Boyacá 8, Cauca 2) are consolidated, de-duplicated at six-decimal precision and clipped to the national polygon. The host layer is the sum of six Solanaceae harvested-area layers from CROPGRIDS.
+
+::: {.panel-tabset}
+
+## Consolidation (R)
+
+```{r}
+#| eval: false
+#| filename: "R/01a_consolidate_from_raw.R"
+#| label: consolidate
+#| file: ../R/01a_consolidate_from_raw.R
+```
+
+## Occurrence diagnostics (R)
+
+```{r}
+#| eval: false
+#| filename: "R/01_occurrences.R"
+#| label: occ
+#| file: ../R/01_occurrences.R
+```
+
+:::
+
+### The occurrence table
+
+```{r}
+#| label: occ-live
+#| echo: true
+occ <- read.csv("../data/occurrences/Bactericera_cockerelli_Colombia_consolidated.csv")
+str(occ)
+table(occ$source)
+```
+
+::: {#fig-2 .column-page}
+![](../figures/Figure_2.png){.lightbox group="figs"}
+
+**Figure 2.** (A) The 1,612 confirmed B. cockerelli occurrences (red). (B) National distribution of the six Solanaceae hosts of the vector, one distinct color per crop (red reserved for occurrences). (C) Occurrences per department on a log scale, with the three ICA-confirmed departments (Nariño, Cauca and Boyacá) highlighted. (D) Record provenance: legacy ICA surveillance records without individual inspection dates, the dated 2025 and 2026 field campaigns, and regional reports.
+:::

@@ -1,0 +1,21 @@
+# not distributed / too large for git
+data/raw_private/
+data/gee_exports/*
+!data/gee_exports/.gitkeep
+data/prithvi/*.pt
+data/prithvi/*.pth
+figures/tiff/
+# R / Quarto
+.Rhistory
+.RData
+.Rproj.user/
+/.quarto/
+*_files/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# OS / Office
+.DS_Store
+Thumbs.db
+~$*

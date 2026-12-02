@@ -1,0 +1,41 @@
+---
+title: "LACI"
+subtitle: "A Landscape Attention Connectivity Index for smart phytosanitary surveillance of *Bactericera cockerelli* in Colombia"
+page-layout: full
+---
+
+![](figures/Figure_1.png){.lightbox fig-align="center" width="85%"}
+
+**Figure 1.** The LACI pipeline for smart phytosanitary surveillance of B. cockerelli in Colombia. Stage 1, consolidation of 1,612 quality-controlled ICA occurrences; stage 2, a Harmonized Sentinel-2 median composite (2021–2026, six bands at 10 m) and elevation plus six DEM-derived terrain variables; stage 3, Prithvi-EO-2.0-tiny-TL inference producing patch embeddings and multi-head attention; stage 4, attention graphs and classical landscape metrics; stage 5, the national LACI surface. The lower band summarizes integration and interpretation: host weighting, benchmarking against the classical metrics, discriminative testing and the operational surveillance output.
+
+LACI reads landscape connectivity from the **attention structure of a geospatial foundation model** (Prithvi-EO-2.0) applied to Sentinel-2 imagery, instead of from a hand-classified land-cover map. Attention among the 14 × 14 spatial tokens of each 2.24 × 2.24 km window becomes a weighted graph whose spectral gap, modularity and edge betweenness are combined, with fixed weights, into a host-weighted index.
+
+## Key results
+
+| Evaluation | AUC |
+|---|---|
+| LACI vs random pseudo-absences | 0.98 (95 % CI 0.97–0.98) |
+| LACI, spatial-block cross-validation | 0.95 ± 0.02 |
+| Best classical landscape metric | 0.82 |
+| Host density alone | 0.99 |
+| Host-matched pseudo-absences: LACI / host / attention-only / mesh size | 0.74 / 0.74 / 0.69 / 0.78 |
+
+The attention-derived structure carries significant information beyond host availability (likelihood-ratio p < 10⁻¹⁴), comparable to the best classical configuration metrics.
+
+## Navigate
+
+| | Step | Figures |
+|---|---|---|
+| 1 | [Occurrences and study area](analysis/01_occurrences.qmd) | 2 |
+| 2 | [Pseudo-absences and Sentinel-2 composite](analysis/02_earth_engine.qmd) | S3 |
+| 3 | [Landscape windows](analysis/03_patches.qmd) | 3 |
+| 4 | [Prithvi-EO-2.0 embeddings and attention](analysis/04_prithvi.qmd) | 4 |
+| 5 | [Attention graphs and LACI](analysis/05_graphs_laci.qmd) | 5, S1 |
+| 6 | [Classical landscape metrics](analysis/06_landscape_metrics.qmd) | 6, S2 |
+| 7 | [Discrimination and robustness](analysis/07_evaluation.qmd) | 9, S4, S5 |
+| 8 | [Surveillance maps](analysis/08_national_surface.qmd) | 7, 8 |
+| 9 | [Figure code](analysis/09_figures.qmd) | all |
+
+::: {.callout-note}
+LACI is a model-derived **structural** connectivity indicator, not a measurement of vector movement. Discrimination results are retrospective and within-sample.
+:::

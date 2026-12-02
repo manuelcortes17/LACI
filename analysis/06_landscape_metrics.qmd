@@ -1,0 +1,39 @@
+---
+title: "Step 6 · Classical landscape metrics"
+---
+
+Fourteen FRAGSTATS landscape-level metrics (landscapemetrics definitions; 8-neighbour patches) are computed on a six-class k-means segmentation of each window and compared with LACI.
+
+::: {.panel-tabset}
+
+## landscapemetrics (R)
+
+```{r}
+#| eval: false
+#| filename: "R/06_landscape_metrics.R"
+#| label: lsm
+#| file: ../R/06_landscape_metrics.R
+```
+
+## Same metrics (Python, reported run)
+
+```{python}
+#| eval: false
+#| filename: "python/analysis_run/laci_core.py"
+#| label: lsmpy
+#| file: ../python/analysis_run/laci_core.py
+```
+
+:::
+
+::: {#fig-6 .column-page}
+![](../figures/Figure_6.png){.lightbox group="figs"}
+
+**Figure 6.** LACI versus the classical landscape-metric toolbox. (A) Spearman correlation matrix between LACI and the fourteen classical metrics; couplings are moderate but never redundant. (B) LACI against Shannon diversity with linear fit (ρ = 0.32). (C) The three most correlated classical metrics stratified by LACI quartile, showing the monotonic gradient that underlies the complementarity. (D) Absolute Spearman correlation of LACI with each classical metric, ranked; only patch cohesion, effective mesh size and contagion exceed |ρ| = 0.4 (dashed line), confirming that LACI is not reducible to any single classical descriptor.
+:::
+
+::: {#fig-s2 .column-page}
+![](../figures/Figure_S2.png){.lightbox group="figs"}
+
+**Figure S2.** Full Spearman correlation matrix among LACI and fourteen classical landscape metrics computed with landscapemetrics.
+:::
