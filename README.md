@@ -45,7 +45,7 @@ The attention-derived structure adds significant information beyond host density
 </tr>
 </table>
 
-All figures (main 1–9 and Supplementary S1–S5) are in [`figures/`](figures/) and in the [Quarto site](https://agroquant-ica.github.io/LACI/).
+All figures (main 1–9 and Supplementary S1–S5) are in [`figures/`](figures/) and in the [Quarto site](https://manuelcortes17.github.io/LACI/).
 
 ## Reproducible site (Quarto)
 
@@ -86,7 +86,7 @@ The Prithvi-EO-2.0-tiny-TL weights (129 MB, Apache-2.0) are downloaded from Hugg
 ## Quick start
 
 ```bash
-git clone https://github.com/AgroQuant-ICA/LACI.git && cd LACI
+git clone https://github.com/manuelcortes17/LACI.git && cd LACI
 Rscript install_packages.R                  # R >= 4.3
 pip install -r python/requirements.txt      # Prithvi inference, reported run, figures
 curl -L -o data/prithvi/Prithvi_EO_V2_tiny_TL.pt "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL/resolve/main/Prithvi_EO_V2_tiny_TL.pt?download=true"

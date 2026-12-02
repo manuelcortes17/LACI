@@ -10,7 +10,7 @@ engine: knitr
 website:
   title: "LACI"
   description: "Landscape Attention Connectivity Index — Prithvi-EO-2.0 attention graphs for phytosanitary surveillance"
-  repo-url: https://github.com/AgroQuant-ICA/LACI
+  repo-url: https://github.com/manuelcortes17/LACI
   repo-actions: [source, issue]
   page-navigation: true
   navbar:
@@ -24,7 +24,7 @@ website:
         text: Data
     right:
       - icon: github
-        href: https://github.com/AgroQuant-ICA/LACI
+        href: https://github.com/manuelcortes17/LACI
   sidebar:
     style: docked
     search: true
